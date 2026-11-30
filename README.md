@@ -135,6 +135,16 @@ python -m http.server 3000
 ```
 Then open: [http://localhost:3000](http://localhost:3000)
 
+## Deploying to Vercel
+
+This repository is a static, browser-only application. `serve.js` is only a local development server; there is no backend API to deploy, and publication files are processed in the browser.
+
+1. Import this GitHub repository into Vercel and set the project root to the repository root.
+2. Select the **Other** framework preset. Leave the build and install commands empty, and set the output directory to `.`.
+3. Deploy. The root `vercel.json` enables clean URLs; Vercel serves `index.html` and the other static files directly.
+
+If a backend is added later, it will need to be implemented as Vercel Functions (for example, under `api/`) or deployed as a separate backend service. The current `serve.js` server is not a production backend and should not be used as one on Vercel.
+
 ---
 
 ## 🧪 Automated Testing & Verification
